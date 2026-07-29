@@ -1,0 +1,90 @@
+{
+  "name": "live-inspect",
+  "displayName": "Live Inspect",
+  "description": "Faithful HTML Live Preview mit Klick zu Quelltext, Inspect-Outline und leichtem Frontend-Editing.",
+  "version": "0.2.4",
+  "publisher": "wiredframe",
+  "private": true,
+  "license": "MIT",
+  "keywords": [
+    "html",
+    "live preview",
+    "inspect",
+    "brackets",
+    "editing"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wiredframe/vscode-live-inspect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Wiredframe/vscode-live-inspect/issues"
+  },
+  "homepage": "https://github.com/Wiredframe/vscode-live-inspect#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "liveInspect.openPreview",
+        "title": "Open Live Inspect Preview",
+        "category": "Live Inspect",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "liveInspect.reload",
+        "title": "Reload Live Inspect Preview",
+        "category": "Live Inspect",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "liveInspect.openPreview",
+          "when": "resourceLangId == html",
+          "group": "navigation"
+        },
+        {
+          "command": "liveInspect.reload",
+          "when": "activeWebviewPanelId == liveInspect.preview",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "liveInspect.openPreview",
+          "when": "resourceLangId == html",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "liveInspect.reload",
+          "when": "activeWebviewPanelId == liveInspect.preview"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "parse5": "^7.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.23.0",
+    "typescript": "^5.5.0"
+  }
+}

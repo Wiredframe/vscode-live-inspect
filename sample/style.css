@@ -1,0 +1,46 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  color: #1a1a1a;
+  background: #f5f5f7;
+}
+
+.site-header {
+  background: #0b5fff;
+  color: #fff;
+  padding: 24px;
+}
+
+.site-header h1 {
+  margin: 0 0 4px;
+}
+
+.tagline {
+  margin: 0;
+  opacity: 0.85;
+}
+
+main {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+a {
+  color: #0b5fff;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #666;
+}
